@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PROOF! — Pics or it didn't happen</title>
+  <meta name="description" content="A 90-second poidh arcade. Catch real photo proof, tap out AI fakes, and bank 30 pics before the claim window closes. Made for poidh bounty #1584.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nicolasmarinlobarte.github.io/poidh-proof-game/">
+  <meta property="og:title" content="PROOF! — Pics or it didn't happen">
+  <meta property="og:description" content="A 90-second poidh arcade: catch real photo proof, tap out AI fakes, bank 30 pics. Bounty #1584 on Base.">
+  <meta property="og:image" content="https://nicolasmarinlobarte.github.io/poidh-proof-game/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PROOF! game artwork. Pics or it didn't happen. Catch real proof, reject AI fakes. A poidh arcade, bounty 1584.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PROOF! — Pics or it didn't happen">
+  <meta name="twitter:description" content="A 90-second poidh arcade. Catch real proof, tap out AI fakes, bank 30 pics.">
+  <meta name="twitter:image" content="https://nicolasmarinlobarte.github.io/poidh-proof-game/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0c'/%3E%3Cpath d='M12 12h14v6H18v8h-6V12zm40 0v14h-6v-8h-8v-6h14zM12 52V38h6v8h8v6H12zm40 0H38v-6h8v-8h6v14z' fill='%23e8ff3c'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23e8ff3c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/game.js" defer></script>
+</head>
+<body data-phase="menu" data-screen="menu">
+  <noscript>
+    <div class="nojs">
+      <p class="nojs__kicker">POIDH ARCADE · #1584</p>
+      <h1>PROOF! needs JavaScript.</h1>
+      <p>The feed cannot move without it. Turn JavaScript on and reload, or go straight to the <a href="https://poidh.xyz/base/bounty/1584">poidh bounty #1584</a>.</p>
+    </div>
+  </noscript>
+
+  <div class="page">
+    <aside class="rail rail--left" aria-hidden="true">
+      <span class="rail__ghost">PROOF</span>
+      <span class="rail__text">PICS OR IT DIDN'T HAPPEN · POIDH BOUNTY #1584 · CATCH REAL · REJECT FAKE ·</span>
+      <span class="rail__mark">ROLL / 1584</span>
+    </aside>
+
+    <div class="app" id="app">
+      <header class="hud" id="hud" aria-label="Run status">
+        <div class="hud__cell hud__cell--proof">
+          <span class="hud__label">PROOF</span>
+          <span class="hud__proof"><strong id="proofValue">0</strong><span class="hud__slash">/</span><span id="goalTotal">30</span></span>
+          <span class="hud__sub" id="scoreValue">0 PTS</span>
+        </div>
+        <div class="hud__cell hud__cell--clock">
+          <span class="hud__label">CLAIM WINDOW</span>
+          <span class="hud__clock" id="clockValue">01:30</span>
+        </div>
+        <div class="hud__cell hud__cell--lives">
+          <span class="hud__label">STRIKES</span>
+          <div class="lives" id="lives" role="img" aria-label="3 of 3 strikes left"></div>
+        </div>
+        <div class="hud__bar" aria-hidden="true"><span id="goalBar"></span></div>
+      </header>
+
+      <main class="play" id="play">
+        <canvas id="gameCanvas" aria-label="PROOF! game field. Drag to move the viewfinder under white polaroids, tap red AI fakes to reject them.">Your browser needs canvas support to play PROOF!.</canvas>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <p class="visually-hidden" id="liveRegion" aria-live="polite"></p>
+        <section class="screen screen--menu" id="screenMenu" aria-labelledby="gameTitle">
+          <div class="screen__inner menu">
+            <div class="menu__top">
+              <p class="kicker"><span class="dot" aria-hidden="true"></span> A POIDH BOUNTY ARCADE · #1584</p>
+              <span class="stamp stamp--red menu__stamp" aria-hidden="true">NO PROOF<br>NO PAY</span>
+            </div>
+            <h1 class="title" id="gameTitle">
+              <span class="title__line">PICS OR</span>
+              <span class="title__line">IT DIDN'T</span>
+              <span class="title__line title__line--acid">HAPPEN.</span>
+            </h1>
+            <p class="menu__tag">The feed is mostly slop. Catch real proof in your viewfinder, tap out the AI fakes, and bank <b>30 pics</b> before the claim window slams shut.</p>
+            <ul class="legend" aria-label="Polaroid guide">
+              <li><span class="legend__card legend__card--real" aria-hidden="true"></span>WHITE = CATCH</li>
+              <li><span class="legend__card legend__card--fake" aria-hidden="true"></span>RED = TAP</li>
+              <li><span class="legend__card legend__card--gold" aria-hidden="true"></span>GOLD = BOUNTY</li>
+            </ul>
+            <div class="menu__actions">
+              <button class="btn btn--acid btn--xl" id="startBtn" type="button">START THE FEED <span class="btn__glyph" aria-hidden="true">▸</span></button>
+              <button class="btn btn--ghost" id="howtoBtn" type="button">HOW TO PLAY</button>
+            </div>
+            <p class="menu__meta"><span>BEST RUN <b id="menuBest">0 PTS</b></span><span class="menu__sep" aria-hidden="true">/</span><a href="https://poidh.xyz/base/bounty/1584" target="_blank" rel="noopener noreferrer">BOUNTY #1584 ↗</a></p>
+            <p class="menu__hint" aria-hidden="true">DRAG TO AIM · TAP RED CARDS</p>
+          </div>
+        </section>
+
+        <section class="screen" id="screenHowto" aria-labelledby="howtoTitle" hidden>
+          <div class="screen__inner">
+            <article class="sheet sheet--howto">
+              <span class="sheet__tape" aria-hidden="true"></span>
+              <button class="sheet__close" id="closeHowBtn" type="button" aria-label="Close how-to-play">✕</button>
+              <div class="sheet__kicker"><span>FIELD MANUAL / 01</span><span>READ ONCE</span></div>
+              <h2 id="howtoTitle">HOW TO PLAY</h2>
+              <div class="compare" aria-hidden="true">
+                <div class="mini mini--real">
+                  <div class="mini__photo"><span class="mini__emoji">🛹</span><span class="mini__sun"></span></div>
+                  <div class="mini__meta"><span>DOG, SKATEBOARD</span><b>CATCH</b></div>
+                </div>
+                <div class="mini mini--fake">
+                  <div class="mini__photo"><span class="mini__emoji">🐕</span><i class="mini__noise"></i><b class="mini__ai">AI</b></div>
+                  <div class="mini__meta"><span>6 FINGERS. NO EXIF.</span><b>TAP</b></div>
+                </div>
+              </div>
+              <ol class="steps">
+                <li>
+                  <span class="steps__n">01</span>
+                  <div><h3>CATCH THE WHITE ONES</h3><p>Drag anywhere to move the viewfinder. Every real polaroid that lands in it is claimed. Chain claims to build a streak up to ×5.</p></div>
+                </li>
+                <li>
+                  <span class="steps__n">02</span>
+                  <div><h3>TAP THE RED ONES</h3><p>Red cards are synthetic: six fingers, no EXIF, wrong shadows. Tap one to reject it for points. If the viewfinder catches one, you take a strike.</p></div>
+                </li>
+                <li>
+                  <span class="steps__n">03</span>
+                  <div><h3>BANK 30 PICS IN 90</h3><p>Gold bounties count double and clear a strike. Three strikes, or 00:00, ends the run. Dropping a real pic only breaks your streak.</p></div>
+                </li>
+              </ol>
+              <p class="keys"><b>TOUCH</b> drag to aim · tap red cards<br><b>KEYS</b> ← → / A D aim · P pause · M mute</p>
+              <div class="sheet__actions">
+                <button class="btn btn--ink" id="gotItBtn" type="button">GOT IT</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="screenPause" aria-labelledby="pauseTitle" hidden>
+          <div class="screen__inner">
+            <article class="sheet sheet--pause">
+              <span class="sheet__tape" aria-hidden="true"></span>
+              <div class="sheet__kicker"><span>FEED PAUSED</span><span id="pauseClock">01:30 LEFT</span></div>
+              <h2 id="pauseTitle">TAKE<br>A BREATH.</h2>
+              <p class="sheet__copy">Clock's stopped. The fakes are holding still. This is the only mercy you'll get.</p>
+              <div class="sheet__actions sheet__actions--stack">
+                <button class="btn btn--ink" id="resumeBtn" type="button">RESUME RUN</button>
+                <button class="btn btn--outline" id="pauseRestartBtn" type="button">RESTART RUN</button>
+              </div>
+              <div class="sheet__links">
+                <button class="linkbtn" id="pauseHowBtn" type="button">HOW TO PLAY</button>
+                <button class="linkbtn" id="quitBtn" type="button">QUIT TO MENU</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen screen--over" id="screenOver" aria-labelledby="resultTitle" hidden>
+          <div class="screen__inner">
+            <article class="sheet sheet--result">
+              <span class="sheet__tape" aria-hidden="true"></span>
+              <div class="sheet__kicker"><span id="resultKicker">EVIDENCE REVIEW</span><span>CASE / 1584</span></div>
+              <div class="result__stamprow">
+                <span class="result-stamp" id="resultStamp">CLAIMED</span>
+                <span class="newbest" id="newBestBadge" hidden>NEW BEST</span>
+              </div>
+              <h2 id="resultTitle">BOUNTY CLAIMED.</h2>
+              <p id="resultSub" class="sheet__copy">Thirty real pics on the board before the window shut.</p>
+              <div class="result__score"><span id="finalScore">0</span><small>PROOF PTS</small></div>
+              <div class="sheet__actions sheet__actions--stack">
+                <button class="btn btn--ink" id="againBtn" type="button">RUN IT BACK</button>
+              </div>
+              <dl class="stats">
+                <div><dt>PROOF BANKED</dt><dd id="statPics">0/30</dd></div>
+                <div><dt>BEST STREAK</dt><dd id="statStreak">0</dd></div>
+                <div><dt>FAKES REJECTED</dt><dd id="statRejects">0</dd></div>
+                <div><dt>STRIKES</dt><dd id="statStrikes">0/3</dd></div>
+              </dl>
+              <div class="sheet__links">
+                <button class="linkbtn" id="overHowBtn" type="button">HOW TO PLAY</button>
+                <a class="linkbtn" href="https://poidh.xyz/base/bounty/1584" target="_blank" rel="noopener noreferrer">POIDH #1584 ↗</a>
+                <button class="linkbtn" id="overMenuBtn" type="button">MENU</button>
+              </div>
+              <p class="bestline">BEST RUN <b id="resultBest">0 PTS</b></p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <a class="foot__bounty" href="https://poidh.xyz/base/bounty/1584" target="_blank" rel="noopener noreferrer">poidh bounty #1584 <span aria-hidden="true">↗</span></a>
+        <span class="foot__note">90 SEC · 30 PICS</span>
+        <button class="iconbtn" id="muteBtn" type="button" aria-label="Mute sound" aria-pressed="false">
+          <svg class="icon icon--sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon icon--muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+            <path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="iconbtn" id="pauseBtn" type="button" aria-label="Pause run" disabled>
+          <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>
+          </svg>
+          <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 4l13 8-13 8V4z" fill="currentColor"/>
+          </svg>
+        </button>
+      </footer>
+
+    </div>
+
+    <aside class="rail rail--right" aria-hidden="true">
+      <span class="rail__ghost">HAPPEN</span>
+      <span class="rail__text">CATCH REAL PROOF · TAP OUT THE FAKES · NO PROOF, NO PAYOUT · 90 SECONDS ON THE FEED ·</span>
+      <span class="rail__mark">SHEET / 01</span>
+    </aside>
+  </div>
+</body>
+</html>
